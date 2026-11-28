@@ -24,13 +24,8 @@ option(GBARECOMP_ORDERED_SCANLINE_EXPERIMENT
 
 add_subdirectory("${GBARECOMP_ROOT}" gbarecomp_build EXCLUDE_FROM_ALL)
 
-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/generated/recompiled.cpp")
-    message(FATAL_ERROR
-        "Stale monolithic generated/recompiled.cpp found. Run tools/regen.ps1.")
-endif()
-file(GLOB GAME_GENERATED_SOURCES CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/generated/*.c"
-    "${CMAKE_CURRENT_SOURCE_DIR}/generated/*.cpp")
+gbarecomp_collect_generated_sources(GAME_GENERATED_SOURCES
+    DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/generated")
 
 add_executable(DragonBallZLegacyofGokuIIRecomp
     src/main.cpp
@@ -53,13 +48,7 @@ target_include_directories(DragonBallZLegacyofGokuIIRecomp PRIVATE
     "${GBARECOMP_ROOT}/src/debug"
     src)
 
-target_link_libraries(DragonBallZLegacyofGokuIIRecomp PRIVATE
-    "-Wl,--start-group"
-    gbarecomp_runtime
-    gbarecomp_debug
-    gbarecomp_gba
-    gbarecomp_armv4t
-    "-Wl,--end-group")
+gbarecomp_target_runtime(DragonBallZLegacyofGokuIIRecomp)
 
 target_compile_definitions(DragonBallZLegacyofGokuIIRecomp PRIVATE
     GBARECOMP_GAME_VERSION="${GBARECOMP_GAME_VERSION}"
@@ -104,10 +93,4 @@ if(EXISTS "${LEGACY2_PRELOADED_MODS}/packages")
         COMMENT "Preloading the Legacy of Goku II mod catalog")
 endif()
 
-if(MSVC)
-    target_link_options(
-        DragonBallZLegacyofGokuIIRecomp PRIVATE /STACK:16777216)
-elseif(MINGW OR WIN32)
-    target_link_options(DragonBallZLegacyofGokuIIRecomp PRIVATE
-        -Wl,--stack,16777216)
-endif()
+gbarecomp_target_link_host_stack(DragonBallZLegacyofGokuIIRecomp PRIVATE 16777216)
