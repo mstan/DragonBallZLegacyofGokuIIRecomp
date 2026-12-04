@@ -1,0 +1,18 @@
+{
+  "version": "0.0.7",
+  "name": "Dragon Ball Z: The Legacy of Goku II",
+  "target": "DragonBallZLegacyofGokuIIRecomp",
+  "repository": "mstan/DragonBallZLegacyofGokuIIRecomp",
+  "default_variant": "usa",
+  "package": null,
+  "docs": null,
+  "launcher": "recomp/launcher",
+  "artwork": "recomp/launcher/boxart.tga",
+  "variants": {
+    "usa": {
+      "config": "game.toml",
+      "generated": "generated",
+      "rom_sha1": "18e0715dec419f3501c301511530d2edcd590f8b"
+    }
+  }
+}
