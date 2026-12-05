@@ -34,14 +34,14 @@ launcher on boot** if you want later launches to go directly into the game.
 
 ## Included mod
 
-**Legacy of Goku II Adaptive Widescreen** is optional and disabled by default.
+**Legacy of Goku II Adaptive Widescreen** is optional and enabled by default.
 It expands the HUD and overworld as the window is resized, up to a 480×160
 logical view, using authored 64×64-tile field planes and widened actor
 visibility. It does not stretch the original image or change camera and world
 coordinates.
 
 The faithful 240×160 output remains pixel-identical with the enhancement
-disabled. Open the launcher's **Mods** page to enable it.
+disabled. Open the launcher's **Mods** page to disable it.
 
 ## Features
 
@@ -60,9 +60,10 @@ disabled. Open the launcher's **Mods** page to enable it.
 | GBA control | Keyboard |
 |---|---|
 | D-Pad | Arrow keys |
-| A / B | Z / X |
+| A / B | X / Z |
 | Start | Enter |
-| Select | Backspace |
+| Select | Right Shift |
+| L / R | C / V |
 
 Use **Shift+F1-F9** to save a state and **F1-F9** to load one. Controls can be
 changed from the launcher.
